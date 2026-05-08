@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Clara — Mulheres Livres</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Jost',sans-serif;font-weight:300}
+body{background:#111;display:flex;align-items:center;justify-content:center}
+.phone{width:100%;max-width:430px;height:100vh;max-height:860px;display:flex;flex-direction:column;background:#ECE5DD;overflow:hidden}
+.header{background:#075E54;padding:10px 14px;display:flex;align-items:center;gap:11px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#C4976A,#6B3D2A);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.hinfo{flex:1}
+.hname{font-size:16px;color:white;font-weight:500}
+.hstatus{font-size:12px;color:rgba(255,255,255,.72);margin-top:1px}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:2px;background-color:#ECE5DD}
+.chat::-webkit-scrollbar{width:3px}
+.chat::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px}
+.date-chip{text-align:center;margin-bottom:10px}
+.date-chip span{font-size:11.5px;color:#4A4A4A;background:rgba(255,255,255,.78);padding:4px 12px;border-radius:7px}
+.bwrap{display:flex;margin-bottom:2px}
+.bwrap.in{justify-content:flex-start;padding-right:60px}
+.bwrap.out{justify-content:flex-end;padding-left:60px}
+.bubble{padding:7px 10px 4px;border-radius:8px;font-size:14.5px;line-height:1.52;box-shadow:0 1px 1px rgba(0,0,0,.1);max-width:100%;word-break:break-word}
+.bubble.in{background:#fff;color:#111;border-top-left-radius:2px}
+.bubble.out{background:#DCF8C6;color:#111;border-top-right-radius:2px}
+.btime{font-size:11px;color:rgba(0,0,0,.38);text-align:right;margin-top:3px}
+.btime.out{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.check{color:#4FC3F7;font-size:13px}
+.typing-wrap{display:flex;padding-right:60px;margin-bottom:2px}
+.typing{background:#fff;padding:10px 14px;border-radius:8px;border-top-left-radius:2px;display:flex;gap:4px;align-items:center;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.dot{width:6px;height:6px;border-radius:50%;background:#90A4AE;animation:bdot 1.4s infinite ease-in-out}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes bdot{0%,80%,100%{transform:scale(.7);opacity:.5}40%{transform:scale(1);opacity:1}}
+.qwrap{padding:6px 10px 8px;display:flex;flex-wrap:wrap;gap:7px;background:rgba(236,229,221,.97);border-top:1px solid rgba(0,0,0,.06);flex-shrink:0;min-height:52px}
+.qr{padding:7px 14px;border:1.5px solid #075E54;border-radius:18px;font-size:13px;color:#075E54;background:rgba(255,255,255,.9);cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;white-space:nowrap;transition:all .15s}
+.qr:hover,.qr:active{background:#075E54;color:white}
+.input-row{padding:6px 10px 10px;background:#F0F0F0;display:flex;gap:8px;align-items:flex-end;flex-shrink:0;border-top:1px solid rgba(0,0,0,.06)}
+.ibox{flex:1;background:white;border-radius:22px;padding:11px 16px;border:none;outline:none;font-size:15px;color:#111;font-family:'Jost',sans-serif;font-weight:300}
+.ibox::placeholder{color:#999}
+.sendbtn{width:44px;height:44px;border-radius:50%;background:#075E54;border:none;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sendbtn:hover{background:#128C7E}
+.price-card{margin-top:8px;background:#f5f5f5;border-radius:8px;overflow:hidden}
+.price-header{background:#075E54;padding:10px 14px;color:white;font-size:13px;font-weight:500}
+.price-body{padding:12px 14px}
+.price-val{font-size:28px;font-weight:500;color:#075E54}
+.price-sub{font-size:12px;color:#666;margin-top:4px;line-height:1.6}
+.price-cta{display:block;margin-top:12px;background:#25D366;color:white;padding:11px;border-radius:6px;text-align:center;font-size:13px;font-weight:500;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="header">
+    <div class="av">🦋</div>
+    <div class="hinfo">
+      <div class="hname">Clara</div>
+      <div class="hstatus" id="status">online</div>
+    </div>
+    <div style="color:rgba(255,255,255,.7);font-size:20px">⋮</div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="date-chip"><span>Hoje</span></div>
+  </div>
+  <div class="qwrap" id="qwrap"></div>
+  <div class="input-row">
+    <input class="ibox" id="ibox" placeholder="Mensagem" type="text">
+    <button class="sendbtn" onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const statusEl = document.getElementById('status');
+const qwrap = document.getElementById('qwrap');
+const ibox = document.getElementById('ibox');
+let busy = false;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function getTime(){
+  const d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+
+function addBubble(html, type){
+  const wrap = document.createElement('div');
+  wrap.className = 'bwrap ' + type;
+  const b = document.createElement('div');
+  b.className = 'bubble ' + type;
+  b.innerHTML = html;
+  const t = document.createElement('div');
+  t.className = 'btime' + (type === 'out' ? ' out' : '');
+  t.innerHTML = type === 'out' ? getTime() + ' <span class="check">✓✓</span>' : getTime();
+  b.appendChild(t);
+  wrap.appendChild(b);
+  chat.appendChild(wrap);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping(){
+  const w = document.createElement('div');
+  w.className = 'typing-wrap'; w.id = 'typing';
+  w.innerHTML = '<div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  chat.appendChild(w);
+  chat.scrollTop = chat.scrollHeight;
+  statusEl.textContent = 'digitando...';
+}
+
+function hideTyping(){
+  const t = document.getElementById('typing');
+  if(t) t.remove();
+  statusEl.textContent = 'online';
+}
+
+function setQR(items){
+  qwrap.innerHTML = '';
+  items.forEach(txt => {
+    const b = document.createElement('button');
+    b.className = 'qr'; b.textContent = txt;
+    b.onclick = () => { ibox.value = txt; send(); };
+    qwrap.appendChild(b);
+  });
+}
+
+const priceCard = `<div class="price-card">
+  <div class="price-header">Método Mulheres Livres 🦋</div>
+  <div class="price-body">
+    <div class="price-val">R$ 2.500</div>
+    <div class="price-sub">10 sessões individuais · Online · No seu tempo<br>Parcelamento disponível · Condições a combinar</div>
+    <a class="price-cta" href="https://wa.me/34699044002?text=Oi%20Stela%2C%20quero%20saber%20mais%20sobre%20o%20M%C3%A9todo%20Mulheres%20Livres" target="_blank">
+      Falar com a Stela agora
+    </a>
+  </div>
+</div>`;
+
+const stela_contact = `<div class="price-card">
+  <div class="price-header">Falar com a Stela 🦋</div>
+  <div class="price-body">
+    <div style="font-size:14px;color:#333;line-height:1.6">A Stela entrará em contato com você o mais breve possível. Clica abaixo para já deixar sua mensagem no WhatsApp dela!</div>
+    <a class="price-cta" href="https://wa.me/34699044002?text=Oi%20Stela%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA" target="_blank">
+      Falar com a Stela agora
+    </a>
+  </div>
+</div>`;
+
+// Smart conversation flows
+const flows = [
+
+  // QUERER FALAR COM A STELA - vai direto para o contato
+  {
+    triggers: ['falar com a stela','falar com stela','falar direto','contato da stela','quero a stela','quero falar com ela','mandar mensagem'],
+    msgs: [
+      'muito obrigada pelo seu contato! 🦋',
+      'a Stela vai adorar conversar com você pessoalmente e vai entrar em contato o mais breve possível',
+      'enquanto isso, você já pode deixar uma mensagem direta pra ela aqui:'
+    ],
+    card: stela_contact,
+    qr: []
+  },
+
+  // DÚVIDA SE É ABUSO / TALVEZ O PROBLEMA SEJA EU
+  {
+    triggers: ['não sei se','nao sei se','talvez eu','talvez o problema','problema seja eu','problema sou eu','será que sou eu','exagerando','será que exagero','abuso','abusivo','algo não vai bem','algo nao vai bem','não vai bem','nao vai bem'],
+    msgs: [
+      'isso que você disse é muito comum e muito importante...',
+      'a maioria das mulheres que chegam até a Stela não têm certeza se vivem uma relação abusiva',
+      'e sabe o que a Stela sempre diz? o Método Mulheres Livres não foi criado pra te dizer o que está errado ou certo no seu relacionamento',
+      'foi criado justamente pra trabalhar seu eixo interno — pra você recuperar clareza sobre quem você é, o que sente e o que quer',
+      'só depois disso, com consciência real, você toma a decisão de ficar ou sair. sem pressão, sem julgamento'
+    ],
+    qr: ['Como o método funciona?','Isso é pra mim?','Qual o valor?'],
+    card: null
+  },
+
+  // SENTINDO-SE PERDIDA / ESGOTADA
+  {
+    triggers: ['perdida','me perdi','esgotada','cansada','confusa','não me reconheço','nao me reconheco','invisível','invisivel','me apaguei','não sou mais eu','nao sou mais eu','sumindo'],
+    msgs: [
+      'que bom que você veio falar com a gente...',
+      'esse sentimento de não se reconhecer mais é muito mais comum do que parece — e tem um nome',
+      'quando a gente vive numa dinâmica que drena por dentro, vai se apagando aos poucos sem perceber',
+      'o trabalho da Stela é exatamente pra isso: te ajudar a voltar a ser você mesma, antes de qualquer decisão'
+    ],
+    qr: ['Como funciona esse trabalho?','Isso é pra mim?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // RELACIONAMENTO DIFÍCIL
+  {
+    triggers: ['relacionamento','parceiro','marido','namorado','ele ','companheiro','casamento','relação','conflito','brigas'],
+    msgs: [
+      'entendo... relacionamentos que drenam deixam a gente muito confusa por dentro',
+      'uma coisa que a Stela percebe muito é que cada mulher chega num momento diferente dentro dessa dinâmica',
+      'por isso ela criou a Escala EIR — um instrumento próprio que identifica exatamente onde você está nesse processo',
+      'assim o trabalho começa do ponto certo, sem generalizações'
+    ],
+    qr: ['O que é a Escala EIR?','Como funciona o método?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // COMO FUNCIONA O MÉTODO
+  {
+    triggers: ['como funciona','método','metodo','processo','sessão','sessao','10 sessões','trabalho da stela'],
+    msgs: [
+      'o Método Mulheres Livres tem 10 sessões individuais online, criado pela Stela depois de mais de 20 anos atendendo mulheres',
+      'ele não começa igual pra todas — começa exatamente onde você está, identificado pela Escala EIR',
+      'o foco é recuperar seu eixo interno: quem você é, o que sente, o que quer — sem ninguém te dizer o que fazer',
+      'só depois disso você toma a decisão que for melhor pra sua vida, com consciência e segurança'
+    ],
+    qr: ['O que é a Escala EIR?','Qual o valor?','Isso é pra mim?'],
+    card: null
+  },
+
+  // ESCALA EIR
+  {
+    triggers: ['eir','escala','fase','instrumento','que instrumento','o que é eir'],
+    msgs: [
+      'a Escala EIR é um instrumento criado pela própria Stela — não existe em lugar nenhum',
+      'ela identifica em qual fase de consciência você está dentro da dinâmica que está vivendo',
+      'são 4 fases: desde quando você ainda não consegue nomear o que vive, até quando está pronta pra decidir com responsabilidade',
+      'isso muda tudo — o processo é personalizado pro seu momento real, não genérico'
+    ],
+    qr: ['Como funciona o método?','Qual o valor?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // ISSO É PRA MIM?
+  {
+    triggers: ['isso é pra mim','isso e pra mim','serve pra mim','serve para mim','me ajuda','me ajudaria','para o meu caso'],
+    msgs: [
+      'se você chegou até aqui, provavelmente sim...',
+      'o método é pra qualquer mulher que sente que perdeu o fio de quem ela é dentro de um relacionamento',
+      'não precisa ter certeza se é abuso, não precisa ter decidido nada ainda',
+      'basta sentir que algo não vai bem e querer trabalhar isso com profundidade e cuidado'
+    ],
+    qr: ['Qual o valor?','Como começo?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // VALOR / PREÇO
+  {
+    triggers: ['valor','preço','preco','quanto','investimento','custa','pagar','pagamento','caro','barato'],
+    msgs: [
+      'antes de falar em números, quero te dar uma perspectiva...',
+      'uma sessão individual de psicoterapia convencional custa em média R$ 200 a R$ 300',
+      'para trabalhar o que o Método Mulheres Livres trabalha de forma genérica, seriam meses ou até anos de terapia',
+      'o método identifica exatamente onde você está e trabalha de forma pontual e estruturada — 10 sessões com começo, meio e fim',
+      'o investimento é R$ 2.500 pelas 10 sessões completas, com parcelamento disponível'
+    ],
+    qr: ['Quero começar 🦋','Como é o parcelamento?','Quero falar com a Stela'],
+    card: priceCard
+  },
+
+  // PARCELAMENTO
+  {
+    triggers: ['parcel','como pago','cartão','cartao','pix','boleto','forma de pagamento','como funciona o pagamento'],
+    msgs: [
+      'as condições de parcelamento a Stela combina diretamente com você',
+      'ela é bem flexível e entende que cada situação é diferente',
+      'o melhor é você falar diretamente com ela pra já alinhar tudo 🦋'
+    ],
+    qr: ['Quero falar com a Stela','Ainda tenho dúvidas'],
+    card: stela_contact
+  },
+
+  // QUERO COMEÇAR
+  {
+    triggers: ['quero começar','quero comecar','quero iniciar','vou começar','fechar','quero entrar','me inscrever','como começo','como inicio'],
+    msgs: [
+      'que alegria! esse é um passo muito importante 🦋',
+      'vou te passar pro contato direto da Stela pra vocês conversarem e você garantir sua vaga'
+    ],
+    qr: [],
+    card: stela_contact
+  },
+
+  // QUEM É A STELA
+  {
+    triggers: ['quem é a stela','quem e a stela','sobre a stela','formação dela','experiência dela','psicóloga'],
+    msgs: [
+      'a Stela Lima é psicóloga clínica há mais de 20 anos',
+      'mas o que diferencia ela não é só a formação — ela fala de dentro, não de um lugar teórico',
+      'ela mesma passou por uma travessia profunda e transformou essa experiência numa metodologia real para mulheres',
+      'criou o Método Mulheres Livres e a Escala EIR depois de perceber que cada mulher chegava num momento diferente e precisava de um processo personalizado'
+    ],
+    qr: ['Como funciona o método?','Qual o valor?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // FORMATO / ONLINE
+  {
+    triggers: ['online','presencial','onde','como são as sessões','formato','duração','quanto tempo dura'],
+    msgs: [
+      'as sessões são 100% online — você faz de onde estiver, no conforto da sua casa',
+      'são individuais, só você e a Stela. sem grupo, sem turma',
+      'são 10 sessões no total e a frequência é combinada com ela conforme o que funcionar melhor pra você'
+    ],
+    qr: ['Qual o valor?','Como começo?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // INSTAGRAM / CONTEÚDO
+  {
+    triggers: ['instagram','vi no','vi um','reel','post','stories','conteúdo','vi você','achei'],
+    msgs: [
+      'que bom que você chegou até aqui 🦋',
+      'o conteúdo da Stela toca porque ela fala de dentro — não é teoria, é vivência real',
+      'o que você viu que te fez vir conversar com a gente?'
+    ],
+    qr: ['Me identifiquei com o conteúdo','Quero entender o método','Estou passando por algo parecido'],
+    card: null
+  },
+
+  // IDENTIFICAÇÃO
+  {
+    triggers: ['me identifiquei','me identifico','é exatamente isso','é isso mesmo','bem isso','sim é isso','me reconheci'],
+    msgs: [
+      'fico feliz que você conseguiu se reconhecer nisso...',
+      'esse reconhecimento já é um primeiro passo muito importante',
+      'quer que eu te conte mais sobre como o método pode te ajudar a partir daqui?'
+    ],
+    qr: ['Sim, quero entender','Como funciona?','Qual o valor?'],
+    card: null
+  },
+
+  // ROBÔ / IA
+  {
+    triggers: ['robô','robo','bot','ia ','inteligência artificial','você é real','voce e real','humana','atendente'],
+    msgs: [
+      'sou atendente da equipe da Stela 😊',
+      'posso te ajudar com informações sobre o método e o trabalho dela'
+    ],
+    qr: ['Como funciona o método?','Qual o valor?','Quero falar com a Stela'],
+    card: null
+  },
+
+  // OBRIGADA
+  {
+    triggers: ['obrigada','obrigado','valeu','muito obrigada','agradecida'],
+    msgs: [
+      'de nada! fico feliz em poder ajudar 🦋',
+      'qualquer dúvida que surgir, é só mandar mensagem aqui'
+    ],
+    qr: ['Ainda tenho dúvidas','Quero falar com a Stela'],
+    card: null
+  }
+];
+
+// Context-aware defaults based on conversation stage
+let msgCount = 0;
+
+const defaults = [
+  {
+    msgs: ['entendo o que você está sentindo...', 'pode me contar um pouquinho mais? quero entender melhor pra te ajudar da forma certa'],
+    qr: ['Estou num relacionamento difícil','Não me reconheço mais','Quero entender o método']
+  },
+  {
+    msgs: ['faz sentido você trazer isso...', 'esse tipo de sentimento é exatamente o que o trabalho da Stela ajuda a organizar', 'quer que eu te explique como funciona o processo?'],
+    qr: ['Sim, quero entender','Qual o valor?','Quero falar com a Stela']
+  },
+  {
+    msgs: ['entendo...', 'se quiser dar o próximo passo, a Stela está disponível pra conversar diretamente com você 🦋'],
+    qr: ['Quero falar com a Stela','Como funciona o método?','Qual o valor?']
+  }
+];
+
+function findFlow(input){
+  const low = input.toLowerCase();
+  for(const flow of flows){
+    if(flow.triggers.some(t => low.includes(t))) return flow;
+  }
+  return null;
+}
+
+async function typeAndSend(msgs, card, qr){
+  for(let i = 0; i < msgs.length; i++){
+    if(i > 0){
+      await sleep(400);
+      showTyping();
+      await sleep(600 + Math.random() * 600);
+      hideTyping();
+    }
+    addBubble(msgs[i], 'in');
+  }
+  if(card){
+    await sleep(600);
+    showTyping();
+    await sleep(900);
+    hideTyping();
+    addBubble(card, 'in');
+  }
+  setQR(qr || []);
+}
+
+async function send(){
+  if(busy) return;
+  const txt = ibox.value.trim();
+  if(!txt) return;
+  ibox.value = '';
+  qwrap.innerHTML = '';
+  addBubble(txt, 'out');
+  busy = true;
+  msgCount++;
+
+  await sleep(300);
+  showTyping();
+  await sleep(800 + Math.random() * 700);
+  hideTyping();
+
+  const flow = findFlow(txt);
+
+  if(flow){
+    await typeAndSend(flow.msgs, flow.card, flow.qr);
+  } else {
+    const d = defaults[Math.min(msgCount - 1, defaults.length - 1)];
+    await typeAndSend(d.msgs, null, d.qr);
+  }
+
+  busy = false;
+}
+
+ibox.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ e.preventDefault(); send(); }
+});
+
+async function init(){
+  await sleep(800);
+  showTyping();
+  await sleep(1800);
+  hideTyping();
+  addBubble('oi! tudo bem? 😊', 'in');
+
+  await sleep(500);
+  showTyping();
+  await sleep(2000);
+  hideTyping();
+  addBubble('aqui é a Clara, da equipe da Stela Lima. que bom que você veio falar com a gente 🦋', 'in');
+
+  await sleep(600);
+  showTyping();
+  await sleep(1600);
+  hideTyping();
+  addBubble('pode me contar o que te trouxe até aqui? não precisa ter palavras certas, pode ser do jeito que vier mesmo', 'in');
+
+  setQR(['Não sei se vivo um relacionamento abusivo','Não me reconheço mais','Quero saber sobre o método']);
+}
+
+init();
+</script>
+</body>
+</html>
